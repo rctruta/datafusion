@@ -26,24 +26,24 @@
   </noscript>
   
   <!-- Loaded before other Sphinx assets -->
-  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
-<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+  <link href="../_static/styles/theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=635c5482e65e7b04ff08" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
     <link rel="stylesheet" type="text/css" href="../_static/theme_overrides.css?v=543d738a" />
   
   <!-- So that users can add custom icons -->
-  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/fontawesome.js?digest=635c5482e65e7b04ff08"></script>
   <!-- Pre-loaded scripts that we'll load fully later -->
-  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
-<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
     <script src="../_static/documentation_options.js?v=a8da1a53"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'contributor-guide/testing_infrastructure';</script>
     <script>
-        DOCUMENTATION_OPTIONS.theme_version = '0.24.0';
+        DOCUMENTATION_OPTIONS.theme_version = '0.25.0';
         DOCUMENTATION_OPTIONS.theme_switcher_json_url = '/_static/versions.json';
         DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
         DOCUMENTATION_OPTIONS.show_version_warning_banner =
@@ -407,6 +407,7 @@
 <li class="toctree-l1"><a class="reference external" href="https://datafusion.apache.org/comet/">DataFusion Comet</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://datafusion.apache.org/java/">DataFusion Java</a></li>
 <li class="toctree-l1"><a class="reference external" href="https://datafusion.apache.org/python/">DataFusion Python</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/apache/datafusion-spark/">DataFusion Spark</a></li>
 </ul>
 
     
@@ -504,8 +505,7 @@ automatically checked to ensure they work and evolve along with the code.</p>
 run, but hidden from the rendered documentation. This is most useful for
 <code class="docutils literal notranslate"><span class="pre">use</span></code> statements, since readers care about the API being demonstrated, not
 its import boilerplate:</p>
-<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="sd">///</span>
-<span class="err">```</span>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="sd">/// ```</span>
 <span class="sd">/// # use std::sync::Arc;</span>
 <span class="sd">/// let value = Arc::new(42);</span>
 <span class="sd">/// ```</span>
@@ -516,8 +516,15 @@ its import boilerplate:</p>
 <section id="user-guide-documentation">
 <h3>User Guide Documentation<a class="headerlink" href="#user-guide-documentation" title="Link to this heading">#</a></h3>
 <p>Rust example code from the user guide (anything marked with ```rust) is also
-tested in the same way using the <a class="reference external" href="https://docs.rs/doc-comment/latest/doc_comment">doc_comment</a> crate. See the end of
-<a class="reference external" href="https://github.com/apache/datafusion/blob/main/datafusion/core/src/lib.rs#L583">core/src/lib.rs</a> for more details.</p>
+tested in the same way. For example, to test the expressions guide,
+<a class="reference external" href="https://github.com/apache/datafusion/blob/main/datafusion/core/src/lib.rs">core/src/lib.rs</a> contains:</p>
+<div class="highlight-rust notranslate"><div class="highlight"><pre><span></span><span class="cp">#[cfg(doctest)]</span>
+<span class="cp">#[doc = include_str!(</span><span class="s">&quot;../../../docs/source/user-guide/expressions.md&quot;</span><span class="cp">)]</span>
+<span class="k">mod</span><span class="w"> </span><span class="nn">user_guide_expressions</span><span class="w"> </span><span class="p">{}</span>
+</pre></div>
+</div>
+<p>When adding a new guide with Rust examples, add a corresponding module to
+<a class="reference external" href="https://github.com/apache/datafusion/blob/main/datafusion/core/src/lib.rs">core/src/lib.rs</a>.</p>
 </section>
 </section>
 <section id="documentation-link-checks">
@@ -777,8 +784,8 @@ run the affected benchmarks and include the commands and results in your PR.</p>
   </div>
   
   <!-- Scripts loaded after <body> so the DOM is not blocked -->
-  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
-<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+  <script defer src="../_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08"></script>
 
 <!-- Based on pydata_sphinx_theme/footer.html -->
 <footer class="footer mt-5 mt-md-0">
